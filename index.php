@@ -1,3 +1,86 @@
+<?php include 'partials/header.php'; ?>
+
+<!-- Hero Section -->
+<section class="hero">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-8 mx-auto text-center hero-text">
+        <h1 class="hero-title">
+          Master the Art of <span class="gradient-text">Posing</span>
+        </h1>
+        <p class="hero-subtitle">
+          Your personal AI-powered photography assistant
+        </p>
+        <p class="hero-description">
+          Discover thousands of professional poses, learn from tutorials, and capture perfect shots with our AI camera.
+        </p>
+
+        <div class="hero-actions">
+          <a href="camera.php" class="btn btn-camera">
+            <i class="bi bi-camera-fill"></i> Open AI Camera
+          </a>
+          <button id="quickCameraBtn" class="btn btn-camera-quick">
+            <i class="bi bi-lightning-fill"></i> Quick Snap
+          </button>
+        </div>
+
+        <div class="hero-secondary-actions">
+          <a href="poses.php" class="btn btn-secondary-outline">
+            <i class="bi bi-grid-fill"></i> Browse Poses
+          </a>
+          <a href="learn.php" class="btn btn-secondary-outline">
+            <i class="bi bi-play-circle-fill"></i> Watch Tutorials
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll Indicator -->
+  <div class="scroll-indicator">
+    <div class="mouse">
+      <div class="wheel"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Quick Camera Modal -->
+<div id="quickCameraModal" class="quick-camera-modal" style="display: none;">
+  <div class="quick-camera-content">
+    <div class="quick-camera-header">
+      <h3><i class="bi bi-camera"></i> Quick Capture</h3>
+      <button id="closeQuickCamera" class="close-camera">
+        <i class="bi bi-x-lg"></i>
+      </button>
+    </div>
+    <div class="quick-camera-preview">
+      <video id="quickVideo" autoplay playsinline></video>
+      <canvas id="quickCanvas" style="display: none;"></canvas>
+
+      <div id="quickPreview" class="quick-preview" style="display: none;">
+        <img id="quickPreviewImg" src="" alt="Captured">
+        <div class="quick-preview-actions">
+          <button id="quickDownload" class="btn btn-primary">
+            <i class="bi bi-download"></i> Save
+          </button>
+          <button id="quickRetake" class="btn btn-secondary-outline">
+            <i class="bi bi-arrow-counterclockwise"></i> Retake
+          </button>
+        </div>
+      </div>
+
+      <div class="quick-camera-controls">
+        <button id="quickCaptureBtn" class="btn-capture-ring">
+          <div class="capture-inner"></div>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Stats Section -->
+<section class="stats-section">
+  <div class="container">
     <div class="stats-grid">
       <div class="stat-card">
         <div class="stat-icon">
@@ -109,6 +192,15 @@
         </div>
         <h3>Blog & Tips</h3>
         <p>Latest articles, gear reviews, and creative photography ideas.</p>
+        <a href="blog.php" class="feature-link">
+          Read More <i class="bi bi-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Search Section -->
 <section id="search-area" class="search-section">
   <div class="container">
     <div class="search-header">
@@ -157,10 +249,129 @@
       </div>
     </div>
   </div>
-  width: 100%;
+</section>
+
+<style>
+/* Stats Section */
+.stats-section {
+  padding: 100px 20px;
+  background: var(--dark-bg);
+  background-image:
+    radial-gradient(circle at 30% 50%, rgba(6, 182, 212, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 70% 50%, rgba(99, 102, 241, 0.08) 0%, transparent 50%);
+  position: relative;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
   max-width: 1200px;
-  padding: 0 20px;
+  margin: 0 auto;
+}
+
+.stat-card {
+  background: var(--dark-bg-card);
+  border-radius: var(--radius-xl);
+  padding: 45px 35px;
   text-align: center;
+  border: 1px solid rgba(6, 182, 212, 0.2);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  backdrop-filter: blur(10px);
+  box-shadow: var(--shadow-md);
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--gradient-primary);
+  transform: scaleX(0);
+  transition: transform 0.4s ease;
+}
+
+.stat-card:hover::before {
+  transform: scaleX(1);
+}
+
+.stat-card:hover {
+  transform: translateY(-8px) scale(1.03);
+  border-color: var(--primary-color);
+  box-shadow: var(--shadow-xl), var(--shadow-glow);
+  background: var(--dark-bg-light);
+}
+
+.stat-icon {
+  width: 90px;
+  height: 90px;
+  margin: 0 auto 25px;
+  background: var(--gradient-primary);
+  border-radius: var(--radius-xl);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.2rem;
+  color: white;
+  box-shadow: var(--shadow-lg);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.stat-card:hover .stat-icon {
+  transform: scale(1.15) rotate(5deg);
+  box-shadow: var(--shadow-glow);
+}
+
+.stat-number {
+  font-family: 'Poppins', sans-serif;
+  font-size: 3.5rem;
+  font-weight: 800;
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 12px;
+  text-shadow: 0 0 40px rgba(6, 182, 212, 0.3);
+  line-height: 1.2;
+}
+
+.stat-label {
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+/* Hero Section */
+.hero {
+  position: relative;
+  padding: 180px 20px 100px;
+  overflow: hidden;
+  background: var(--dark-bg);
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(6, 182, 212, 0.15) 0%, transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(99, 102, 241, 0.15) 0%, transparent 50%);
+  animation: pulse 8s ease-in-out infinite;
+}
+
+.hero-text {
+  position: relative;
+  z-index: 2;
 }
 
 .hero-title {
@@ -170,6 +381,7 @@
   margin-bottom: 1.5rem;
   line-height: 1.1;
   animation: fadeInUp 1s ease-out;
+  color: var(--text-primary);
 }
 
 .gradient-text {
@@ -468,100 +680,6 @@
 @keyframes bounce {
   0%, 100% { transform: translateX(-50%) translateY(0); }
   50% { transform: translateX(-50%) translateY(-10px); }
-}
-
-/* Stats Section */
-.stats-section {
-  padding: 100px 20px;
-  background: var(--dark-bg);
-  background-image: 
-    radial-gradient(circle at 30% 50%, rgba(6, 182, 212, 0.08) 0%, transparent 50%),
-    radial-gradient(circle at 70% 50%, rgba(99, 102, 241, 0.08) 0%, transparent 50%);
-  position: relative;
-}
-
-.stats-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 30px;
-  max-width: 1200px;
-  margin: 0 auto;
-}
-
-.stat-card {
-  background: var(--dark-bg-card);
-  border-radius: var(--radius-xl);
-  padding: 45px 35px;
-  text-align: center;
-  border: 1px solid rgba(6, 182, 212, 0.2);
-  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-  backdrop-filter: blur(10px);
-  box-shadow: var(--shadow-md);
-  position: relative;
-  overflow: hidden;
-}
-
-.stat-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background: var(--gradient-primary);
-  transform: scaleX(0);
-  transition: transform 0.4s ease;
-}
-
-.stat-card:hover::before {
-  transform: scaleX(1);
-}
-
-.stat-card:hover {
-  transform: translateY(-8px) scale(1.03);
-  border-color: var(--primary-color);
-  box-shadow: var(--shadow-xl), var(--shadow-glow);
-  background: var(--dark-bg-light);
-}
-
-.stat-icon {
-  width: 90px;
-  height: 90px;
-  margin: 0 auto 25px;
-  background: var(--gradient-primary);
-  border-radius: var(--radius-xl);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 2.2rem;
-  color: white;
-  box-shadow: var(--shadow-lg);
-  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.stat-card:hover .stat-icon {
-  transform: scale(1.15) rotate(5deg);
-  box-shadow: var(--shadow-glow);
-}
-
-.stat-number {
-  font-family: 'Poppins', sans-serif;
-  font-size: 3.5rem;
-  font-weight: 800;
-  background: var(--gradient-primary);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  margin-bottom: 12px;
-  text-shadow: 0 0 40px rgba(6, 182, 212, 0.3);
-  line-height: 1.2;
-}
-
-.stat-label {
-  color: var(--text-secondary);
-  font-size: 1.05rem;
-  font-weight: 500;
-  letter-spacing: 0.5px;
 }
 
 /* Features Section */
