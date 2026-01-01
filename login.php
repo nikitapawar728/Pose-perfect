@@ -24,13 +24,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         if ($row = $result->fetch_assoc()) {
             $validLogin = false;
 
-            // ✅ Admin login (plain password)
-            if ($row['role_name'] === 'admin' && $password === $row['password']) {
-                $validLogin = true;
-            }
-
-            // ✅ User login (hashed password)
-            if ($row['role_name'] === 'user' && password_verify($password, $row['password'])) {
+            // ✅ Universal login (hashed password for all roles)
+            if (password_verify($password, $row['password'])) {
                 $validLogin = true;
             }
 

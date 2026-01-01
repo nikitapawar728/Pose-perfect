@@ -14,13 +14,17 @@ $stmt->execute();
 $stmt->store_result();
 
 if ($stmt->num_rows > 0) {
-    $update = $conn->prepare("UPDATE users SET name=?, password=?, role='admin' WHERE email=?");
-    $update->bind_param("sss", $admin_name, $hash, $admin_email);
+    // Role ID 1 is for admin
+    $role_id = 1;
+    $update = $conn->prepare("UPDATE users SET name=?, password=?, role_id=? WHERE email=?");
+    $update->bind_param("ssis", $admin_name, $hash, $role_id, $admin_email);
     $update->execute();
     echo "✅ Admin reset successful!";
 } else {
-    $insert = $conn->prepare("INSERT INTO users (name,email,password,role) VALUES (?,?,?,'admin')");
-    $insert->bind_param("sss", $admin_name, $admin_email, $hash);
+    // Role ID 1 is for admin
+    $role_id = 1;
+    $insert = $conn->prepare("INSERT INTO users (name,email,password,role_id) VALUES (?,?,?,?)");
+    $insert->bind_param("sssi", $admin_name, $admin_email, $hash, $role_id);
     $insert->execute();
     echo "✅ Admin created!";
 }

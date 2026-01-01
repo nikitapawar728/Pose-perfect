@@ -43,8 +43,9 @@ CREATE TABLE users (
 );
 
 -- ✅ Insert Admin (plain password: nikita@123)
+-- ✅ Insert Admin (hashed password: nikita@123)
 INSERT INTO users (name, email, password, role_id) VALUES
-('Nikita Pawar','nikitapawar986@gmail.com','nikita@123',1);
+('Nikita Pawar','nikitapawar986@gmail.com','$2y$10$QYMhEnIEne5a/QbwvX9q9eurghZh.r3og.NKO90f/uG7S8Ikqz/Z2',1);
 
 -- ✅ Insert Sample User (hashed password: user123)
 INSERT INTO users (name, email, password, role_id) VALUES
